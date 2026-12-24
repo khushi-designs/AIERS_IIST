@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d3a">
+  <title>AIERS | Campus Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">A</span>
+        <span><strong>AIERS</strong><small>YOUR CAMPUS COMPANION</small></span>
+      </a>
+      <div class="side-label">MENU</div>
+      <nav class="nav-list">
+        <a class="nav-link active" href="#home"><span>⌂</span> Overview</a>
+        <a class="nav-link" href="#chat"><span>◉</span> Chat assistant</a>
+      </nav>
+      <div class="side-label explore-label">EXPLORE SERVICES</div>
+      <div class="service-list">
+        <button class="service-link" data-question="Tell me about academic courses and syllabus"><span>▤</span> Academics</button>
+        <button class="service-link" data-question="Tell me about fees and scholarships"><span>₹</span> Fees & admissions</button>
+        <button class="service-link" data-question="Tell me about exam timetable"><span>▦</span> Exams & timetable</button>
+        <button class="service-link" data-question="Tell me about hostel facilities"><span>⌂</span> Hostel</button>
+        <button class="service-link" data-question="Tell me about college bus transport"><span>↗</span> Transport</button>
+        <button class="service-link" data-question="Tell me about faculty and departments"><span>♙</span> Faculty</button>
+        <button class="service-link" data-question="Tell me about college rules"><span>☷</span> College rules</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="online-dot"></div><span>Assistant available</span>
+      </div>
+    </aside>
+
+    <main class="main" id="home">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b>Campus assistant</b></div>
+        <div class="top-status"><i></i> Online</div>
+      </header>
+
+      <section class="content">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">WELCOME TO YOUR CAMPUS HUB</div>
+            <h1>Hi there. <span>How can we help?</span> 👋</h1>
+            <p class="intro">Your one-stop assistant for college information, campus services and student support.</p>
+          </div>
+          <div class="hero-orb" aria-hidden="true"><span>✦</span><b>A</b></div>
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-copy">
+            <span class="hero-tag">AIERS • CAMPUS CONNECT</span>
+            <h2>College life, made<br>simpler.</h2>
+            <p>Find the information you need, whenever you need it.</p>
+            <a href="#chat" class="hero-cta">Start a conversation <span>↗</span></a>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="art-card"><span>✧</span><strong>Ask.</strong><strong>Explore.</strong><strong>Connect.</strong></div>
+            <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+          </div>
+        </section>
+
+        <div class="section-heading">
+          <div><h2>Explore services</h2><p>Choose a topic to get started.</p></div>
+          <span class="section-note">QUICK ACCESS</span>
+        </div>
+
+        <section class="service-grid">
+          <button class="service-card" data-question="Tell me about academic courses and syllabus"><span class="card-icon blue">▤</span><b>Academics</b><small>Courses, branches & syllabus</small><span class="card-arrow">↗</span></button>
+          <button class="service-card" data-question="Tell me about fees and scholarships"><span class="card-icon violet">₹</span><b>Fees & admissions</b><small>Applications & fee information</small><span class="card-arrow">↗</span></button>
+          <button class="service-card" data-question="Tell me about exam timetable"><span class="card-icon orange">▦</span><b>Exams & timetable</b><small>Schedules & examination help</small><span class="card-arrow">↗</span></button>
+          <button class="service-card" data-question="Tell me about hostel facilities"><span class="card-icon green">⌂</span><b>Hostel</b><small>Rooms, mess & facilities</small><span class="card-arrow">↗</span></button>
+          <button class="service-card" data-question="Tell me about college bus transport"><span class="card-icon cyan">↗</span><b>Transport</b><small>Routes & bus information</small><span class="card-arrow">↗</span></button>
+          <button class="service-card" data-question="Tell me about faculty and departments"><span class="card-icon pink">♙</span><b>Faculty & departments</b><small>People & department details</small><span class="card-arrow">↗</span></button>
+        </section>
+
+        <section class="chat-panel" id="chat">
+          <div class="chat-header">
+            <div class="bot-avatar">A<span></span></div>
+            <div><h2>Chat with AIERS</h2><p><i></i> Virtual campus assistant</p></div>
+            <button id="clearChat" class="clear-btn" title="Clear conversation">↻ <span>New chat</span></button>
+          </div>
+          <div class="messages" id="messages" aria-live="polite">
+            <div class="message bot-message">
+              <div class="message-avatar">A</div>
+              <div class="bubble-wrap"><span class="sender">AIERS ASSISTANT</span><div class="bubble">Hello! Welcome to AIERS. 🎓<br>I'm here to help with your college-related questions. What would you like to know?</div><time>Just now</time></div>
+            </div>
+          </div>
+          <div class="suggestions">
+            <button data-question="What is the admission process?">Admission process</button>
+            <button data-question="Tell me about hostel facilities">Hostel facilities</button>
+            <button data-question="Tell me about exams and timetable">Exam timetable</button>
+          </div>
+          <form class="chat-form" id="chatForm">
+            <input id="messageInput" type="text" placeholder="Write your question here..." autocomplete="off" aria-label="Your message">
+            <button type="submit" aria-label="Send message">➤</button>
+          </form>
+          <div class="chat-footnote">AIERS can make mistakes. Confirm important dates and policies with the college office.</div>
+        </section>
+        <footer>© 2026 AIERS <span>Built to make campus information easier to access.</span></footer>
+      </section>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
